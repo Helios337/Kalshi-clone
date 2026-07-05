@@ -1,0 +1,89 @@
+<h2>Kalshi Clone Completion Map</h2>
+<p class="subtitle">Open <strong>http://localhost:55120</strong>. This is the current state I found before making any edits.</p>
+
+<div class="section">
+  <h3>Current blockers</h3>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="backend-build" onclick="toggleSelect(this)">
+      <div class="letter">1</div>
+      <div class="content">
+        <h3>Backend build is failing</h3>
+        <p>Type errors from SQLite bindings, ad-hoc diagnostic files, JSON typing, and Supabase user metadata access.</p>
+      </div>
+    </div>
+    <div class="option" data-choice="backend-tests" onclick="toggleSelect(this)">
+      <div class="letter">2</div>
+      <div class="content">
+        <h3>Backend tests are failing</h3>
+        <p>The matcher integration test fails because the taker order is matched before it exists in SQLite.</p>
+      </div>
+    </div>
+    <div class="option" data-choice="trading-accounting" onclick="toggleSelect(this)">
+      <div class="letter">3</div>
+      <div class="content">
+        <h3>Trading accounting is wrong</h3>
+        <p>Sell fills currently add positions to the seller instead of reducing sold shares, which breaks portfolio and settlement.</p>
+      </div>
+    </div>
+    <div class="option" data-choice="frontend-build" onclick="toggleSelect(this)">
+      <div class="letter">4</div>
+      <div class="content">
+        <h3>Frontend build/lint is failing</h3>
+        <p>MarketDetail calls a hook conditionally and has unused imports. The UI also still has template residue.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Recommended completion target</h3>
+  <div class="cards">
+    <div class="card" data-choice="vertical-slice" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div class="mockup">
+          <div class="mockup-header">A. Reliable MVP Exchange</div>
+          <div class="mockup-body">
+            <div class="mock-nav">Markets | Portfolio | Create | Wallet</div>
+            <div class="split">
+              <div class="placeholder">Market list, detail, order book, trade ticket</div>
+              <div class="placeholder">SQLite API, matcher, balances, positions, settlement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>A. Reliable MVP Exchange</h3>
+        <p>Fix build/tests, complete backend trading logic, close/resolve lifecycle, portfolio accuracy, and polish the existing UI. Recommended.</p>
+      </div>
+    </div>
+    <div class="card" data-choice="visual-first" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div class="mockup">
+          <div class="mockup-header">B. Visual-first Demo</div>
+          <div class="mockup-body">
+            <div class="placeholder">Premium dashboard skin, improved market cards, richer empty states</div>
+            <div class="placeholder">Minimal backend fixes only</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>B. Visual-first Demo</h3>
+        <p>Make it look much better quickly, but leaves deeper exchange accounting and lifecycle semantics thinner.</p>
+      </div>
+    </div>
+    <div class="card" data-choice="production-expanded" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div class="mockup">
+          <div class="mockup-header">C. Expanded Product</div>
+          <div class="mockup-body">
+            <div class="placeholder">Admin moderation, charts, history, notifications, real-time streams, richer auth states</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>C. Expanded Product</h3>
+        <p>Best long-term product direction, but too broad for one clean pass without splitting into phases.</p>
+      </div>
+    </div>
+  </div>
+</div>
