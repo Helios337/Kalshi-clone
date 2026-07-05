@@ -1,15 +1,11 @@
-# backend
+# Backend
 
-To install dependencies:
+Bun HTTP API server for the Kalshi clone. SQLite database, WebSocket order book, Supabase auth.
 
-```bash
+```
 bun install
+bun run dev          # Start dev server on :3001
+bun run seed         # Seed demo markets
+bun run test         # Run tests
+bun run smoke        # Smoke test the API
 ```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.14. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

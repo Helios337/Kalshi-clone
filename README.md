@@ -1,159 +1,148 @@
-# Turborepo starter
+# Kalshi Clone
 
-This Turborepo starter is maintained by the Turborepo core team.
+A prediction market platform inspired by [Kalshi](https://kalshi.com/). Users can create markets on any binary question, trade "Yes" and "No" shares, and manage their portfolio.
 
-## Using this example
+Built with a Turborepo monorepo using Bun.
 
-Run the following command:
+## Structure
 
-```sh
-npx create-turbo@latest
+```
+kalshi-clone/
+├── apps/
+│   ├── backend/     Bun HTTP API server (port 3001)
+│   └── frontend/    Vite + React + TypeScript UI
+├── package.json     Root workspace config
+├── turbo.json       Turbo task definitions
+└── ...
 ```
 
-## What's inside?
+## Apps
 
-This Turborepo includes the following packages/apps:
+### Backend (`apps/backend`)
 
-### Apps and Packages
+Bun API server with SQLite, WebSocket order matching, and Supabase auth.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- **Framework**: [Bun](https://bun.sh) HTTP server + WebSocket
+- **Database**: SQLite via `bun:sqlite`
+- **Auth**: Supabase (JWT) + dev auth mode
+- **Matching Engine**: Order book with price-time priority
+- **Port**: 3001
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
-
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```
+apps/backend/
+├── src/
+│   ├── auth/           Authentication (Supabase + dev mode)
+│   ├── db/             Database schema and connection
+│   ├── engine/         Order matching engine
+│   ├── routes/         API route handlers (markets, orders, portfolio)
+│   ├── cors.ts         CORS middleware
+│   ├── index.ts        Server entry point
+│   └── seed.ts         Market seeder for development
+├── scripts/            Utility scripts
+└── package.json
 ```
 
-Without global `turbo`, use your package manager:
+### Frontend (`apps/frontend`)
 
-```sh
-cd my-turborepo
-npx turbo build
-bun dlx turbo build
-bun exec turbo build
+React SPA with Tailwind CSS v4, Radix UI components, and React Query.
+
+- **Framework**: React 19 + TypeScript
+- **Build**: Vite 8
+- **Styling**: Tailwind CSS v4 + `tw-animate-css`
+- **UI**: Radix UI primitives + shadcn-style components
+- **Data**: React Query (TanStack Query)
+- **Routing**: React Router v7
+
+```
+apps/frontend/
+├── src/
+│   ├── components/      UI components (Layout, ui/*)
+│   ├── lib/             API client, auth context, utilities
+│   ├── pages/           Route pages (MarketList, MarketDetail, Portfolio, CreateMarket)
+│   ├── App.tsx          Router setup
+│   └── main.tsx         Entry point
+├── public/              Static assets
+└── package.json
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## Getting Started
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### Prerequisites
 
-```sh
-turbo build --filter=docs
+- [Bun](https://bun.sh) >= 1.3.14
+
+### Setup
+
+```bash
+git clone https://github.com/Helios337/Kalshi-clone.git
+cd Kalshi-clone
+bun install
 ```
 
-Without global `turbo`:
+### Environment
 
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
+Copy `.env.example` to `.env` and configure:
+
+```bash
+cp .env.example .env
 ```
 
-### Develop
+For local development with mock auth, set:
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
+```
+DEV_AUTH=true
+VITE_DEV_AUTH=true
 ```
 
-Without global `turbo`, use your package manager:
+### Development
 
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
+Start both apps:
+
+```bash
+bun run dev
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Or start individually:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
+```bash
+bun run dev --filter=backend   # API server on :3001
+bun run dev --filter=frontend  # UI on Vite dev server
 ```
 
-Without global `turbo`:
+### Commands
 
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
+| Command        | Description                     |
+|----------------|---------------------------------|
+| `bun run dev`  | Start all apps in dev mode      |
+| `bun run build`| Build all apps                  |
+| `bun run lint` | Lint all apps                   |
+| `bun run check-types` | TypeScript checks        |
 
-### Remote Caching
+## API
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+The backend exposes a REST API + WebSocket at `http://localhost:3001`.
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+### Endpoints
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+| Method | Path                  | Auth | Description               |
+|--------|-----------------------|------|---------------------------|
+| GET    | `/api/health`         | No   | Health check              |
+| GET    | `/api/markets`        | No   | List markets              |
+| POST   | `/api/markets`        | Yes  | Create a market           |
+| GET    | `/api/markets/:id`    | No   | Get market details        |
+| GET    | `/api/orders`         | Yes  | List user orders          |
+| POST   | `/api/orders`         | Yes  | Place an order            |
+| DELETE | `/api/orders/:id`     | Yes  | Cancel an order           |
+| GET    | `/api/portfolio`      | Yes  | Get user portfolio        |
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### WebSocket
 
-```sh
-cd my-turborepo
-turbo login
-```
+Connect to `ws://localhost:3001` for real-time order updates.
 
-Without global `turbo`, use your package manager:
+## Tech Stack
 
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- **Runtime**: Bun
+- **Monorepo**: Turborepo
+- **Backend**: Bun HTTP + SQLite + WebSocket
+- **Frontend**: React 19, Vite 8, Tailwind CSS v4, Radix UI, React Query
+- **Auth**: Supabase (production) / Dev auth (local)
